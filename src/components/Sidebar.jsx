@@ -5,7 +5,7 @@ export default function Sidebar({ page, onChange }) {
     <aside className="sidebar">
       <img
         className="avatar"
-        src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+        src={`${import.meta.env.BASE_URL}images/profile.jepg`}
         alt={`${ARTIST_NAME} profile`}
       />
       <nav className="nav" aria-label="Main">
