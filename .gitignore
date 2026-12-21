@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+# generated images
+public/images/art
 
 # Editor directories and files
 .vscode/*

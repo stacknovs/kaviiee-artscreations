@@ -147,7 +147,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 600; }
   border-color: var(--gold);
   box-shadow: 0 14px 34px rgba(56, 41, 35, 0.14);
 }
-.gallery img { width: 100%; display: block; transition: transform 0.6s ease; }
+.gallery img { width: 100%; display: block; transition: transform 0.6s ease; height: auto; }
 .gallery figure:hover img { transform: scale(1.035); }
 
 /* Animated background (About + Contact), gentle and warm */
@@ -560,7 +560,6 @@ h1, h2 { font-family: var(--font-display); font-weight: 600; }
     border-right: 0;
     border-bottom: 1px solid var(--line);
     background: rgba(245, 238, 230, 0.94);
-    backdrop-filter: blur(10px);
   }
   .avatar { display: none; }
 
@@ -590,4 +589,8 @@ h1, h2 { font-family: var(--font-display); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 800px) {
+  .sweep, .blob--3, .dot:nth-of-type(n + 12) { display: none; }
 }

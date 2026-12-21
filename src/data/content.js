@@ -1,3 +1,17 @@
+import arts from "./arts.json";
+
+const BASE = import.meta.env.BASE_URL;
+
+export const ARTS = arts.map(({ id, width, height }) => ({
+  id,
+  width,
+  height,
+  src: `${BASE}images/art/${id}-800.webp`,
+  srcSet: `${BASE}images/art/${id}-400.webp 400w, ${BASE}images/art/${id}-800.webp 800w`,
+  alt: `Original artwork ${id}`,
+}));
+
+
 export const ARTIST_NAME = "KAVIYAZHINI ❤️";
 
 export const ABOUT = {
@@ -12,13 +26,6 @@ export const MENU = [
   { id: "contact", label: "Contact" },
 ];
 
-const BASE = import.meta.env.BASE_URL;
-
-export const ARTS = Array.from({ length: 50 }, (_, i) => ({
-  id: i + 1,
-  src: encodeURI(`${BASE}images/art ${i + 1}.jpeg`),
-  alt: `Original artwork ${i + 1}`,
-}));
 
 export const CONTACT = {
   intro: "Feel free to contact me with any inquiries or questions!",

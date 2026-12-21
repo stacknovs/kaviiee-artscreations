@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import Modal from "../components/Modal.jsx";
 import { CONTACT } from "../data/content.js";
 import AnimatedBackground from "../components/AnimatedBackground.jsx";
+
 
 const EMPTY = { name: "", email: "", message: "" };
 
@@ -54,10 +55,15 @@ export default function Contact() {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const submit = (e) => {
-    e.preventDefault(); // browser "required" validation runs before this
-    setSent(true);
-    setForm(EMPTY);
-  };
+  e.preventDefault();
+  const mail = CONTACT.socials.find((s) => s.id === "mail").href;
+  const subject = encodeURIComponent(`Enquiry from ${form.name}`);
+  const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`);
+  window.location.href = `${mail}?subject=${subject}&body=${body}`;
+  setSent(true);
+};
+
+const closeModal = useCallback(() => setSent(false), []);
 
   return (
     <section className="contact">
@@ -126,12 +132,12 @@ export default function Contact() {
       </ul>
 
       {sent && (
-        <Modal
-          title="Message sent ✓"
-          message="Thanks for reaching out. I'll get back to you soon."
-          onClose={() => setSent(false)}
-        />
-      )}
+  <Modal
+    title="Almost done"
+    message="Your email app should open now. Press Send there to deliver the message."
+    onClose={closeModal}
+  />
+)}
     </section>
   );
 }

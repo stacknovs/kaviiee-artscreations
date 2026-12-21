@@ -7,7 +7,16 @@ export default function Artbook() {
       <div className="gallery">
         {ARTS.map((art) => (
           <figure key={art.id}>
-            <img src={art.src} alt={art.alt} loading="lazy" decoding="async" />
+            <img
+  src={art.src}
+  srcSet={art.srcSet}
+  sizes="(max-width: 800px) 50vw, 400px"
+  width={art.width}
+  height={art.height}
+  alt={art.alt}
+  loading="lazy"
+  decoding="async"
+/>
           </figure>
         ))}
       </div>
