@@ -1,5 +1,4 @@
-import { useState, useCallback } from "react";
-import Modal from "../components/Modal.jsx";
+import { useState, useCallback, useEffect, useRef } from "react";import Modal from "../components/Modal.jsx";
 import { CONTACT } from "../data/content.js";
 import AnimatedBackground from "../components/AnimatedBackground.jsx";
 
@@ -51,6 +50,17 @@ export default function Contact() {
   const [form, setForm] = useState(EMPTY);
   const [sent, setSent] = useState(false);
 
+  const clearTimer = useRef(null);
+const popupTimer = useRef(null);
+
+useEffect(
+  () => () => {
+    clearTimeout(clearTimer.current);
+    clearTimeout(popupTimer.current);
+  },
+  []
+);
+
   const update = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -60,7 +70,11 @@ export default function Contact() {
   const subject = encodeURIComponent(`Enquiry from ${form.name}`);
   const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`);
   window.location.href = `${mail}?subject=${subject}&body=${body}`;
-  setSent(true);
+  clearTimeout(clearTimer.current);
+clearTimeout(popupTimer.current);
+
+clearTimer.current = setTimeout(() => setForm(EMPTY), 5000);  // 5 sec: form clear
+popupTimer.current = setTimeout(() => setSent(true), 5000);  // 10 sec: popup
 };
 
 const closeModal = useCallback(() => setSent(false), []);
@@ -133,8 +147,8 @@ const closeModal = useCallback(() => setSent(false), []);
 
       {sent && (
   <Modal
-    title="Almost done"
-    message="Your email app should open now. Press Send there to deliver the message."
+    title="DONE"
+    // message="Your email app should open now. Press Send there to deliver the message."
     onClose={closeModal}
   />
 )}
