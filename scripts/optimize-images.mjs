@@ -28,3 +28,11 @@ for (const { file, id } of files) {
 }
 await writeFile("src/data/arts.json", JSON.stringify(manifest) + "\n");
 console.log(`${manifest.length} images optimized`);
+
+for (const [name, width] of [["profile", 1000], ["logo", 520]]) {
+  await sharp(`${SRC}/${name}.png`)
+    .rotate()
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(`public/images/${name}.webp`);
+}

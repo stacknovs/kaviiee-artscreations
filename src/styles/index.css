@@ -594,3 +594,51 @@ h1, h2 { font-family: var(--font-display); font-weight: 600; }
 @media (max-width: 800px) {
   .sweep, .blob--3, .dot:nth-of-type(n + 12) { display: none; }
 }
+
+.about-tags {
+  margin: 0 0 16px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.about-btn {
+  margin-top: 24px;
+  padding: 13px 28px;
+  border: 1px solid var(--burgundy);
+  border-radius: 10px;
+  background: var(--burgundy);
+  color: var(--bg);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.about-btn:hover { opacity: 0.9; }
+
+.sidebar .avatar {
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 10px;
+  background: var(--burgundy);
+}
+
+.about-tags { margin-top: 18px; }
+
+@media (max-width: 800px) {
+  .app .sidebar {
+    justify-content: space-between;
+    align-items: center;
+  }
+  .app .sidebar .avatar {
+    display: block;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 5px;
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .app .sidebar .nav { width: auto; }
+  .app .sidebar .nav button { padding: 10px 9px; }
+}

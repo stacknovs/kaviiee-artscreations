@@ -12,8 +12,7 @@ export const ARTS = arts.map(({ id, width, height }) => ({
 }));
 
 
-export const ARTIST_NAME = "KAVIYAZHINI ❤️";
-
+export const ARTIST_NAME = "KAVIYAZHINI";
 export const ABOUT = {
   text:
     "I turn thread, paint and ink into art that tells a story. From intricate Aari embroidery and fabric painting to portraits, mandalas and Mehendi, every creation begins with an idea and comes to life through patience, passion and the beauty of handmade artistry.",

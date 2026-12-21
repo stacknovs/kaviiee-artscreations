@@ -38,8 +38,8 @@ return (
     <div className="content">
       <main className={`main main--${page}`}>
         <div key={page} className={`page ${leaving ? "is-leaving" : "is-entering"}`}>
-          {page === "about" && <About />}
-          {page === "artbook" && <Artbook />}
+{page === "about" && <About onView={() => go("artbook")} />}
+            {page === "artbook" && <Artbook />}
           {page === "contact" && <Contact />}
         </div>
       </main>
