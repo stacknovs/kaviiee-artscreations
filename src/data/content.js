@@ -2,10 +2,7 @@ export const ARTIST_NAME = "KAVIYAZHINI ❤️";
 
 export const ABOUT = {
   text:
-    "I turn thread, paint and ink into art you can wear and treasure. " +
-    "From Aari embroidery and fabric painting to portraits, mandalas and Mehendi, " +
-    "every piece I make begins with a quiet sketch and grows, one stitch and one stroke at a time, " +
-    "until it feels truly alive.",
+    "I turn thread, paint and ink into art that tells a story. From intricate Aari embroidery and fabric painting to portraits, mandalas and Mehendi, every creation begins with an idea and comes to life through patience, passion and the beauty of handmade artistry.",
 };
 
 
